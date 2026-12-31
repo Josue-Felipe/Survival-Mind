@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SURVIVAL MIND</title>
+<style>
+:root{--bg:#26383b;--panel:#344b4c;--sage:#668b83;--blue:#526f87;--light:#e8eee9;--muted:#bdcbc5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--light);font-family:Arial,sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;padding:18px}.topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20;padding:8px 0 18px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:2px}.mark{background:var(--sage);border-radius:12px;padding:10px;font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:4px}.topright{font-size:10px;color:var(--muted);text-align:right}
+main{padding:28px 0}.screen{display:none}.screen.active{display:block}.hero{text-align:center;padding:25px 12px}.orb{font-size:52px;margin:5px auto 18px}.eyebrow{font-size:11px;letter-spacing:3px;color:#a9c5bb;text-transform:uppercase}h1{font-size:clamp(42px,10vw,68px);letter-spacing:4px;line-height:1.02;margin:12px 0}h2{font-size:30px;margin:10px 0 12px}p{color:var(--muted);line-height:1.6}.hero p{max-width:460px;margin:16px auto 25px}.actions{display:grid;gap:11px;max-width:360px;margin:25px auto}.primary,.secondary,.level{border:0;border-radius:12px;padding:15px 18px;font-weight:800;letter-spacing:1px;cursor:pointer;font-size:13px}.primary{background:var(--sage);color:#102522}.secondary{background:#ffffff12;color:var(--light);border:1px solid #ffffff25}.primary:active,.secondary:active,.level:active{transform:scale(.98)}.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}.stat{background:#ffffff0b;border:1px solid #ffffff18;border-radius:12px;padding:12px 16px;font-size:9px;letter-spacing:1px;color:var(--muted)}.stat strong{display:block;font-size:20px;color:var(--light);margin-bottom:4px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.sectionhead p{margin:5px 0}.levels{display:grid;grid-template-columns:1fr;gap:12px}.level{text-align:left;background:var(--panel);color:var(--light);border:1px solid #ffffff20;display:flex;flex-direction:column;gap:8px}.level-art{width:100%;height:118px;border-radius:10px;background:linear-gradient(135deg,#253b3c,#405b5a);display:flex;align-items:center;justify-content:center;overflow:hidden}.level-art svg{width:108px;height:92px;display:block}.level .level-copy{display:flex;flex-direction:column;gap:7px}.level .num{font-size:10px;color:#a9c5bb}.level strong{font-size:18px}.level span:last-child{font-weight:400;letter-spacing:0;color:var(--muted)}.questionbox{background:var(--panel);border:1px solid #ffffff20;border-radius:16px;padding:20px;margin:22px 0}.questionbox p{margin:6px 0 0}.footer{text-align:center;color:#8fa49c;font-size:10px;letter-spacing:2px;padding:20px 0}.board{display:grid;grid-template-columns:repeat(3, minmax(70px,105px));gap:9px;justify-content:center;margin:24px auto}.cell{aspect-ratio:1;border:1px solid #ffffff25;border-radius:14px;background:#ffffff0d;color:var(--light);font-size:clamp(38px,10vw,54px);font-weight:800;cursor:pointer}.cell:disabled{cursor:default;opacity:1}.cell.x{color:#a9c5bb}.cell.o{color:#9db9d2}.gamebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.scores{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.scores .stat{min-width:85px;text-align:center}.message{text-align:center;min-height:26px;color:#c7d8d0;font-weight:700}.dotsboard{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));grid-template-rows:repeat(17,minmax(0,1fr));gap:1px;width:min(100%,560px);margin:22px auto;aspect-ratio:1;touch-action:manipulation}.dotcell{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}.dot{width:clamp(5px,1.55vw,9px);height:clamp(5px,1.55vw,9px);border-radius:50%;background:#ffffff;z-index:2;box-shadow:0 0 4px #fff9}.edge{border:0;background:transparent;padding:0;cursor:pointer;position:relative;width:100%;height:100%;min-width:0;min-height:0}.edge:after{content:"";position:absolute;background:#ffffff24;border-radius:4px;left:-50%;right:-50%;top:42%;bottom:42%;pointer-events:none}.edge.vertical:after{left:42%;right:42%;top:-50%;bottom:-50%}.edge.taken.x:after{background:#00d9ff;box-shadow:0 0 5px #00d9ff;left:-50%;right:-50%;top:28%;bottom:28%}.edge.taken.o:after{background:#ff5a1f;box-shadow:0 0 5px #ff5a1f;left:-50%;right:-50%;top:28%;bottom:28%}.edge.vertical.taken.x:after,.edge.vertical.taken.o:after{left:28%;right:28%;top:-50%;bottom:-50%}.edge:disabled{cursor:default}.boxcell{box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;line-height:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,3.5vw,24px);font-weight:800;background:#ffffff08}.boxcell.x{color:#00d9ff;background:#00d9ff35}.boxcell.o{color:#ff5a1f;background:#ff5a1f35}.buttonrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+@media(min-width:600px){.levels{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr}}
+
+.wordgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;width:min(100%,520px);margin:18px auto;touch-action:manipulation}
+.wordcell{aspect-ratio:1;min-width:0;border:1px solid #ffffff24;border-radius:7px;background:#ffffff0d;color:var(--light);font-weight:800;font-size:clamp(12px,3.4vw,21px);padding:0;cursor:pointer}
+.wordcell.selected{background:#668b83;color:#fff;border-color:#d5e8dc}.wordcell.found{background:#526f87;color:#fff;border-color:#a9c5bb}
+.wordlist{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 22px}.wordtag{border:1px solid #ffffff30;border-radius:20px;padding:7px 11px;color:var(--muted);font-size:13px}.wordtag.found{color:#a9c5bb;text-decoration:line-through;border-color:#668b83}
+</style>
+<style>
+#finishOverlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+#finishOverlay[hidden]{display:none!important}
+#finishOverlay .finishbox{background:var(--panel);color:var(--light);border:1px solid var(--sage);border-radius:20px;padding:26px;width:min(100%,390px);text-align:center;box-shadow:0 16px 60px #0008}
+#finishOverlay h2{margin:8px 0 12px}#finishOverlay p{margin:0 0 20px}#finishOverlay button{width:100%;margin-top:8px}
+</style></head>
+<body><div class="app">
+<header class="topbar"><div class="brand"><div class="mark">◈</div><div>SURVIVAL MIND<small>THINK · SOLVE · SURVIVE</small></div></div><div class="topright">PROTÓTIPO • VERSÃO 0.2</div></header>
+<main>
+<section id="home" class="screen active"><div class="hero"><div class="orb">🧠</div><div class="eyebrow">Desperte sua lógica</div><h1>SURVIVAL<br>MIND</h1><p>Desafie sua percepção, exercite o raciocínio e descubra até onde sua mente consegue chegar.</p><div id="xpHome" class="questionbox" aria-live="polite"></div><div class="actions"><button class="primary" onclick="showLevels()">COMEÇAR A JOGAR</button><button class="secondary" onclick="showScreen('settings')">CONFIGURAÇÕES</button><button class="secondary" onclick="showScreen('how')">COMO JOGAR</button></div></div></section>
+<section id="settings" class="screen"><div class="eyebrow">Personalize sua experiência</div><h2>Configurações</h2><p>Escolha como prefere jogar o SURVIVAL MIND.</p><div class="questionbox"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><strong>EFEITOS SONOROS</strong><p>Sons ao responder e concluir desafios.</p></div><button id="soundToggle" class="secondary" onclick="toggleSound()">SOM: LIGADO</button></div></div><button class="primary" onclick="goHome()">SALVAR E VOLTAR</button></section>
+<section id="how" class="screen"><div class="eyebrow">Guia rápido</div><h2>Como jogar</h2><p>Escolha um jogo e siga as instruções na tela. No Jogo da Velha, faça uma linha com três símbolos antes do adversário.</p><button class="primary" onclick="showLevels()">ENTENDI · JOGAR</button><button class="secondary" onclick="goHome()" style="margin-left:8px">VOLTAR</button></section>
+<section id="levels" class="screen"><div class="sectionhead"><div><div class="eyebrow">SURVIVAL MIND ARCADE</div><h2>Escolha um jogo</h2><p>Selecione um desafio.</p></div><button class="secondary" onclick="goHome()">← Início</button></div><div class="levels"><button class="level" onclick="showScreen('mode')"><div class="level-art" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none"><rect x="22" y="8" width="76" height="84" rx="12" fill="#ffffff" fill-opacity=".06" stroke="#a9c5bb" stroke-opacity=".5"/><path d="M47 17V83M73 17V83M30 37H90M30 63H90" stroke="#a9c5bb" stroke-width="3" stroke-linecap="round"/><path d="M35 22L43 30M43 22L35 30M78 69L89 80M89 69L78 80" stroke="#9db9d2" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="50" r="8" stroke="#e8eee9" stroke-width="3"/></svg></div><div class="level-copy"><span class="num">JOGO 01</span><strong>Jogo da Velha</strong><span>Desafie o robô ou outra pessoa.</span></div></button><button class="level" onclick="showScreen('dotsMode')"><div class="level-art" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none"><path d="M25 20H95V80H25Z" stroke="#a9c5bb" stroke-width="3" stroke-dasharray="5 5"/><path d="M25 20H60V50H95M25 50H60V80H95M60 20V50M60 50V80" stroke="#9db9d2" stroke-width="4" stroke-linecap="round"/><g fill="#e8eee9"><circle cx="25" cy="20" r="5"/><circle cx="60" cy="20" r="5"/><circle cx="95" cy="20" r="5"/><circle cx="25" cy="50" r="5"/><circle cx="60" cy="50" r="5"/><circle cx="95" cy="50" r="5"/><circle cx="25" cy="80" r="5"/><circle cx="60" cy="80" r="5"/><circle cx="95" cy="80" r="5"/></g><rect x="31" y="56" width="23" height="18" rx="3" fill="#a9c5bb" fill-opacity=".45"/><path d="M38 65H47" stroke="#e8eee9" stroke-width="3" stroke-linecap="round"/></svg></div><div class="level-copy"><span class="num">JOGO 02</span><strong>Pontos e Quadrados</strong><span>Ligue os pontinhos, complete quadrados e marque pontos.</span></div></button><button class="level" onclick="showScreen('wordMode')"><div class="level-art" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none"><rect x="16" y="10" width="88" height="80" rx="8" stroke="#a9c5bb" stroke-width="3"/><path d="M38 10V90M60 10V90M82 10V90M16 30H104M16 50H104M16 70H104" stroke="#9db9d2" stroke-width="2"/><g fill="#e8eee9" font-size="14" font-weight="bold"><text x="23" y="25">S</text><text x="45" y="45">M</text><text x="67" y="65">A</text><text x="89" y="85">R</text></g></svg></div><div class="level-copy"><span class="num">JOGO 03</span><strong>Caça-Palavras</strong><span>Encontre todas as palavras escondidas.</span></div></button></div></section>
+<section id="mode" class="screen"><div class="eyebrow">JOGO 01</div><h2>Jogo da Velha</h2><p>Como deseja jogar?</p><div class="actions"><button class="primary" onclick="startGame('bot')">JOGAR COM O ROBÔ</button><button class="secondary" onclick="startGame('two')">2 JOGADORES</button><button class="secondary" onclick="showLevels()">VOLTAR AOS JOGOS</button></div></section>
+<section id="dotsMode" class="screen"><div class="eyebrow">JOGO 02</div><h2>Pontos e Quadrados</h2><p>Ligue os pontinhos e conquiste o maior número de quadrados. Cada quadrado vale 1 ponto.</p><div class="actions"><button class="primary" onclick="startDots('bot')">JOGAR COM O ROBÔ</button><button class="secondary" onclick="startDots('two')">2 JOGADORES</button><button class="secondary" onclick="showLevels()">VOLTAR AOS JOGOS</button></div></section>
+<section id="dotsGame" class="screen"><div class="gamebar"><div><div class="eyebrow">SURVIVAL MIND · JOGO 02</div><h2>Pontos e Quadrados</h2></div><button class="secondary" onclick="showLevels()">← SAIR</button></div><p id="dotsModeLabel">Você é X · Robô é O</p><div class="scores"><div class="stat"><strong id="dotsScoreX">0</strong><span id="dotsScoreXLabel">VOCÊ · X</span></div><div class="stat"><strong id="dotsScoreO">0</strong><span id="dotsScoreOLabel">ROBÔ · O</span></div></div><div class="message" id="dotsMessage">Vez do Player 1 (X).</div><div class="dotsboard" id="dotsBoard"></div><div class="message" id="dotsResult"></div><div class="buttonrow"><button class="primary" onclick="newDotsRound()">NOVA PARTIDA</button><button class="secondary" onclick="showLevels()">VOLTAR AOS JOGOS</button></div></section>
+<section id="wordMode" class="screen"><div class="eyebrow">JOGO 03</div><h2>Caça-Palavras</h2><p>Escolha o nível de dificuldade.</p><div class="actions"><button class="primary" onclick="startWord('facil')">FÁCIL</button><button class="secondary" onclick="startWord('medio')">MÉDIO</button><button class="secondary" onclick="startWord('dificil')">DIFÍCIL</button><button class="secondary" onclick="showLevels()">VOLTAR AOS JOGOS</button></div></section>
+<section id="wordGame" class="screen"><div class="gamebar"><div><div class="eyebrow">SURVIVAL MIND · JOGO 03</div><h2>Caça-Palavras</h2></div><button class="secondary" onclick="showLevels()">← SAIR</button></div><p id="wordLevelLabel"></p><div class="message" id="wordMessage">Selecione o início e o fim de uma palavra.</div><div class="wordlist" id="wordList"></div><div class="wordgrid" id="wordGrid"></div><div class="buttonrow"><button class="primary" onclick="startWord(currentWordLevel)">NOVO DESAFIO</button><button class="secondary" onclick="showScreen('wordMode')">TROCAR NÍVEL</button></div></section>
+<section id="game" class="screen"><div class="gamebar"><div><div class="eyebrow">SURVIVAL MIND</div><h2>Jogo da Velha</h2></div><button class="secondary" onclick="showLevels()">← SAIR</button></div><p id="modeLabel"></p><div class="scores"><div class="stat"><strong id="scoreX">0</strong><span id="scoreXLabel">VOCÊ</span></div><div class="stat"><strong id="scoreDraw">0</strong>EMPATE</div><div class="stat"><strong id="scoreO">0</strong><span id="scoreOLabel">ROBÔ</span></div></div><div class="board" id="board"></div><div class="message" id="message">Sua vez (X).</div><div class="buttonrow"><button class="primary" onclick="newRound()">NOVA PARTIDA</button><button class="secondary" onclick="showScreen('mode')">TROCAR MODO</button></div></section>
+</main><div class="footer">SURVIVAL MIND • UM DESAFIO DE CADA VEZ</div></div>
+<div id="finishOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="finishTitle"><div class="finishbox"><div class="eyebrow">SURVIVAL MIND</div><h2 id="finishTitle">Partida finalizada!</h2><p id="finishDetail"></p><p id="finishXP" aria-live="polite"></p><button class="primary" id="finishAgain">NOVA PARTIDA</button><button class="secondary" id="finishBack">VOLTAR À SELEÇÃO</button></div></div>
+<script>
+let finishAction=null,finishBackAction=null;
+const XP_KEY='survivalMindXP_v1';
+let totalXP=0;
+try { const n=Number(localStorage.getItem(XP_KEY)); if(Number.isSafeInteger(n)&&n>=0)totalXP=n; } catch(e){}
+function xpProgress(){
+ let level=1,remaining=totalXP;
+ while(remaining>=25*level){remaining-=25*level;level++;}
+ return {level,remaining,needed:25*level};
+}
+function renderXP(){
+ const p=xpProgress(),el=document.getElementById('xpHome');
+ if(el)el.innerHTML='<div class="eyebrow">PROGRESSÃO</div><h2>Nível '+p.level+'</h2><p>'+p.remaining+' / '+p.needed+' XP · Total: '+totalXP+' XP</p><div style="height:9px;background:#ffffff20;border-radius:8px;overflow:hidden"><div style="height:100%;background:var(--sage);width:'+(100*p.remaining/p.needed)+'%"></div></div>';
+}
+function awardXP(amount){
+ const before=xpProgress().level;
+ totalXP+=amount;
+ try{localStorage.setItem(XP_KEY,String(totalXP))}catch(e){}
+ renderXP();
+ const after=xpProgress().level;
+ return {amount,levelUp:after>before?after:0};
+}
+function showFinish(detail,again,back,xp=0){
+ const overlay=document.getElementById('finishOverlay');
+ finishAction=again;finishBackAction=back;
+ document.getElementById('finishDetail').textContent=detail;
+ const xpEl=document.getElementById('finishXP');
+ if(xp>0){const earned=awardXP(xp);xpEl.textContent='+'+xp+' XP'+(earned.levelUp?' · Subiu para o nível '+earned.levelUp+'!':'');}
+ else xpEl.textContent='Nenhum XP ganho nesta partida.';
+ overlay.hidden=false;document.getElementById('finishAgain').focus();
+}
+function closeFinish(){document.getElementById('finishOverlay').hidden=true;finishAction=null;finishBackAction=null;}
+document.getElementById('finishAgain').onclick=()=>{const action=finishAction;closeFinish();if(action)action()};
+document.getElementById('finishBack').onclick=()=>{const action=finishBackAction;closeFinish();if(action)action()};
+
+let soundEnabled=true,audioContext=null,mode='bot',board=Array(9).fill(''),turn='X',ended=false,scores={X:0,O:0,D:0},nextStarter='X';
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const target=document.getElementById(id);if(target)target.classList.add('active')}
+function goHome(){showScreen('home')}
+function showLevels(){
+  if(typeof dotsBotTimer!=='undefined'&&dotsBotTimer){clearTimeout(dotsBotTimer);dotsBotTimer=null}
+  if(typeof dotsScores!=='undefined'){
+    dotsScores={X:0,O:0};
+    dotsH=Array.from({length:DOTS},()=>Array(DOTS-1).fill(''));
+    dotsV=Array.from({length:DOTS-1},()=>Array(DOTS).fill(''));
+    dotsBoxes=Array.from({length:DOTS-1},()=>Array(DOTS-1).fill(''));
+    dotsTurn='X';
+    dotsEnded=false;
+    const x=document.getElementById('dotsScoreX'),o=document.getElementById('dotsScoreO');
+    if(x)x.textContent='0';
+    if(o)o.textContent='0';
+    const msg=document.getElementById('dotsMessage');
+    const result=document.getElementById('dotsResult');
+    if(msg)msg.textContent=dotsMode==='bot'?'Sua vez (X).':'Vez do Player 1 (X).';
+    if(result)result.textContent='';
+    const boardEl=document.getElementById('dotsBoard');
+    if(boardEl)renderDots();
+  }
+  showScreen('levels');
+}
+function toggleSound(){soundEnabled=!soundEnabled;document.getElementById('soundToggle').textContent=soundEnabled?'SOM: LIGADO':'SOM: DESLIGADO';if(soundEnabled)tone(620)}
+function tone(freq=500){if(!soundEnabled)return;try{audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume();let o=audioContext.createOscillator(),g=audioContext.createGain();o.frequency.value=freq;g.gain.value=.07;o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+.12)}catch(e){}}
+function startGame(m){mode=m;scores={X:0,O:0,D:0};document.getElementById('scoreXLabel').textContent=m==='bot'?'VOCÊ':'PLAYER 1';document.getElementById('scoreOLabel').textContent=m==='bot'?'ROBÔ':'PLAYER 2';document.getElementById('modeLabel').textContent=m==='bot'?'Você é X · Robô é O':'Player 1 é X · Player 2 é O';newRound();showScreen('game')}
+function newRound(){board=Array(9).fill('');turn=nextStarter;nextStarter=nextStarter==='X'?'O':'X';ended=false;render();document.getElementById('message').textContent=mode==='bot'?(turn==='X'?'Sua vez (X).':'Robô começa (O)...'):'Vez de '+(turn==='X'?'Player 1 (X).':'Player 2 (O).');if(mode==='bot'&&turn==='O')setTimeout(botMove,350)}
+function render(){document.getElementById('scoreX').textContent=scores.X;document.getElementById('scoreO').textContent=scores.O;document.getElementById('scoreDraw').textContent=scores.D;const el=document.getElementById('board');el.innerHTML='';board.forEach((v,i)=>{const b=document.createElement('button');b.className='cell '+(v?v.toLowerCase():'');b.textContent=v;b.disabled=ended||!!v||(mode==='bot'&&turn==='O');b.onclick=()=>move(i);el.appendChild(b)})}
+const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function winner(b){for(const line of wins){if(b[line[0]]&&b[line[0]]===b[line[1]]&&b[line[1]]===b[line[2]])return b[line[0]]}return b.every(Boolean)?'D':null}
+function finish(w){ended=true;if(w==='D'){scores.D++;document.getElementById('message').textContent='Empate! Boa partida.'}else{scores[w]++;document.getElementById('message').textContent=(w==='X'?(mode==='bot'?'Você venceu!':'Player 1 venceu!'):(mode==='bot'?'O robô venceu!':'Player 2 venceu!'))}tone(w==='D'?350:760);render();showFinish(document.getElementById('message').textContent,()=>newRound(),()=>showScreen('mode'),(mode==='bot'&&w==='X')?2:0)}
+function move(i){if(ended||board[i])return;board[i]=turn;tone(turn==='X'?560:430);let w=winner(board);if(w){finish(w);return}turn=turn==='X'?'O':'X';if(mode==='bot'&&turn==='O'){document.getElementById('message').textContent='Robô pensando...';render();setTimeout(botMove,250)}else{document.getElementById('message').textContent='Vez de '+turn+'.';render()}}
+function minimax(b,player){let w=winner(b);if(w==='O')return {score:10};if(w==='X')return {score:-10};if(w==='D')return {score:0};let moves=[];b.forEach((v,i)=>{if(!v){let next=b.slice();next[i]=player;let r=minimax(next,player==='O'?'X':'O');moves.push({i,score:r.score})}});if(player==='O')return moves.reduce((a,c)=>c.score>a.score?c:a);return moves.reduce((a,c)=>c.score<a.score?c:a)}
+function botMove(){if(ended||mode!=='bot')return;const options=[];board.forEach((v,i)=>{if(!v){const next=board.slice();next[i]='O';const result=minimax(next,'X');options.push({i,score:result.score,next})}});if(!options.length)return;const bestScore=Math.max(...options.map(o=>o.score));const bestMoves=options.filter(o=>o.score===bestScore);let chosen;if(Math.random()<0.45){/* 45%: joga da melhor maneira */chosen=bestMoves[Math.floor(Math.random()*bestMoves.length)].i}else if(Math.random()<0.45){/* 25%: escolhe uma alternativa razoável */const reasonable=options.filter(o=>o.score>=0);const pool=reasonable.length?reasonable:options;chosen=pool[Math.floor(Math.random()*pool.length)].i}else{/* 30%: pode cometer um erro de propósito, abrindo espaço para vitória */chosen=options[Math.floor(Math.random()*options.length)].i}board[chosen]='O';let w=winner(board);if(w)finish(w);else{turn='X';document.getElementById('message').textContent='Sua vez (X).';render()}}
+
+// JOGO 02 · PONTOS E QUADRADOS
+const DOTS=9;let dotsH=[],dotsV=[],dotsBoxes=[],dotsTurn='X',dotsScores={X:0,O:0},dotsEnded=false,dotsMode='bot',dotsBotTimer=null,dotsNextStarter='X';
+function startDots(m){dotsMode=m;dotsScores={X:0,O:0};document.getElementById('dotsScoreXLabel').textContent=m==='bot'?'VOCÊ · X':'PLAYER 1 · X';document.getElementById('dotsScoreOLabel').textContent=m==='bot'?'ROBÔ · O':'PLAYER 2 · O';document.getElementById('dotsModeLabel').textContent=m==='bot'?'Você é X · Robô é O':'Player 1 é X · Player 2 é O';newDotsRound();showScreen('dotsGame')}
+function newDotsRound(){if(dotsBotTimer){clearTimeout(dotsBotTimer);dotsBotTimer=null}dotsScores={X:0,O:0};dotsH=Array.from({length:DOTS},()=>Array(DOTS-1).fill(''));dotsV=Array.from({length:DOTS-1},()=>Array(DOTS).fill(''));dotsBoxes=Array.from({length:DOTS-1},()=>Array(DOTS-1).fill(''));dotsTurn=dotsNextStarter;dotsNextStarter=dotsNextStarter==='X'?'O':'X';dotsEnded=false;document.getElementById('dotsResult').textContent='';document.getElementById('dotsMessage').textContent=dotsMode==='bot'?(dotsTurn==='X'?'Sua vez (X).':'Robô começa (O)...'):'Vez de '+(dotsTurn==='X'?'Player 1 (X).':'Player 2 (O).');renderDots();if(dotsMode==='bot'&&dotsTurn==='O')dotsBotTimer=setTimeout(dotsBotMove,420)}
+function dotsBoxComplete(r,c){return !!(dotsH[r][c]&&dotsH[r+1][c]&&dotsV[r][c]&&dotsV[r][c+1])}
+function dotsMove(type,r,c){if(dotsEnded||(dotsMode==='bot'&&dotsTurn==='O'))return;const arr=type==='h'?dotsH:dotsV;if(arr[r][c])return;arr[r][c]=dotsTurn;let captured=0;for(let br=0;br<DOTS-1;br++)for(let bc=0;bc<DOTS-1;bc++){if(!dotsBoxes[br][bc]&&dotsBoxComplete(br,bc)){dotsBoxes[br][bc]=dotsTurn;dotsScores[dotsTurn]++;captured++}}tone(dotsTurn==='X'?560:430);const total=dotsScores.X+dotsScores.O;if(total===(DOTS-1)*(DOTS-1)){dotsEnded=true;const result=dotsMode==='bot'?(dotsScores.X>dotsScores.O?'Você venceu!':dotsScores.O>dotsScores.X?'O robô venceu!':'Empate!'):(dotsScores.X>dotsScores.O?'Player 1 venceu!':dotsScores.O>dotsScores.X?'Player 2 venceu!':'Empate!');document.getElementById('dotsMessage').textContent='Partida encerrada.';document.getElementById('dotsResult').textContent=result+' Placar final: '+dotsScores.X+' × '+dotsScores.O+'.';tone(dotsScores.X===dotsScores.O?350:760)}else if(captured){document.getElementById('dotsMessage').textContent=(dotsMode==='bot'?(dotsTurn==='X'?'Você':'Robô'):(dotsTurn==='X'?'Player 1':'Player 2'))+' fechou '+captured+' quadrado(s) e joga novamente!'}else{dotsTurn=dotsTurn==='X'?'O':'X';document.getElementById('dotsMessage').textContent='Vez de '+(dotsMode==='bot'?(dotsTurn==='X'?'Você (X)':'Robô (O)'):(dotsTurn==='X'?'Player 1 (X)':'Player 2 (O)'))+'.'}renderDots();if(dotsEnded)showDotsFinish();if(!dotsEnded&&dotsMode==='bot'&&dotsTurn==='O'){document.getElementById('dotsMessage').textContent='Robô pensando...';dotsBotTimer=setTimeout(dotsBotMove,420)}}
+function showDotsFinish(){showFinish(document.getElementById('dotsResult').textContent,()=>newDotsRound(),()=>showScreen('dotsMode'),(dotsMode==='bot'&&dotsScores.X>dotsScores.O)?10:0)}
+function dotsAvailableMoves(){const moves=[];for(let r=0;r<DOTS;r++)for(let c=0;c<DOTS-1;c++)if(!dotsH[r][c])moves.push({type:'h',r,c});for(let r=0;r<DOTS-1;r++)for(let c=0;c<DOTS;c++)if(!dotsV[r][c])moves.push({type:'v',r,c});return moves}
+function dotsBotMove(){dotsBotTimer=null;if(dotsEnded||dotsMode!=='bot'||dotsTurn!=='O')return;const moves=dotsAvailableMoves();if(!moves.length)return;let best=[],bestScore=-Infinity;for(const m of moves){const h=dotsH.map(row=>row.slice()),v=dotsV.map(row=>row.slice());(m.type==='h'?h:v)[m.r][m.c]='O';let captured=0,danger=0;for(let r=0;r<DOTS-1;r++)for(let c=0;c<DOTS-1;c++)if(!dotsBoxes[r][c]){const sides=Number(!!h[r][c])+Number(!!h[r+1][c])+Number(!!v[r][c])+Number(!!v[r][c+1]);if(sides===4)captured++;else if(sides===3)danger++}const score=captured*12-danger*2+Math.random()*3;if(score>bestScore){bestScore=score;best=[m]}else if(score===bestScore)best.push(m)}const chosen=best[Math.floor(Math.random()*best.length)],arr=chosen.type==='h'?dotsH:dotsV;arr[chosen.r][chosen.c]='O';let captured=0;for(let r=0;r<DOTS-1;r++)for(let c=0;c<DOTS-1;c++)if(!dotsBoxes[r][c]&&dotsBoxComplete(r,c)){dotsBoxes[r][c]='O';dotsScores.O++;captured++}tone(430);if(dotsScores.X+dotsScores.O===(DOTS-1)*(DOTS-1)){dotsEnded=true;document.getElementById('dotsMessage').textContent='Partida encerrada.';document.getElementById('dotsResult').textContent=(dotsScores.X>dotsScores.O?'Você venceu!':dotsScores.O>dotsScores.X?'O robô venceu!':'Empate!')+' Placar final: '+dotsScores.X+' × '+dotsScores.O+'.'}else if(!captured){dotsTurn='X';document.getElementById('dotsMessage').textContent='Sua vez (X).'}else{document.getElementById('dotsMessage').textContent='Robô fechou '+captured+' quadrado(s) e joga novamente!'}renderDots();if(dotsEnded)showDotsFinish();if(!dotsEnded&&dotsTurn==='O')dotsBotTimer=setTimeout(dotsBotMove,420)}
+function renderDots(){document.getElementById('dotsScoreX').textContent=dotsScores.X;document.getElementById('dotsScoreO').textContent=dotsScores.O;const el=document.getElementById('dotsBoard');el.innerHTML='';el.style.gridTemplateColumns=`repeat(${DOTS*2-1},minmax(0,1fr))`;for(let r=0;r<DOTS*2-1;r++){for(let c=0;c<DOTS*2-1;c++){const cell=document.createElement('div');cell.className='dotcell';if(r%2===0&&c%2===0){const dot=document.createElement('span');dot.className='dot';cell.appendChild(dot)}else if(r%2===0){const rr=r/2,cc=(c-1)/2,owner=dotsH[rr][cc];const b=document.createElement('button');b.className='edge '+(owner?'taken '+owner.toLowerCase():'');b.disabled=!!owner||dotsEnded;b.setAttribute('aria-label','Linha horizontal');b.onclick=()=>dotsMove('h',rr,cc);cell.appendChild(b)}else if(c%2===0){const rr=(r-1)/2,cc=c/2,owner=dotsV[rr][cc];const b=document.createElement('button');b.className='edge vertical '+(owner?'taken '+owner.toLowerCase():'');b.disabled=!!owner||dotsEnded;b.setAttribute('aria-label','Linha vertical');b.onclick=()=>dotsMove('v',rr,cc);cell.appendChild(b)}else{const owner=dotsBoxes[(r-1)/2][(c-1)/2];cell.className='dotcell boxcell '+(owner?owner.toLowerCase():'');cell.textContent=owner||''}el.appendChild(cell)}}}
+
+
+let currentWordLevel='facil',wordPuzzle=[],wordEntries=[],wordFirst=null,wordFound=[];
+// Banco de palavras: somente letras A-Z, sem acentos ou caracteres especiais.
+const WORD_BANK=Object.freeze(["ABACATE", "ABACAXI", "ABELHA", "ABISMO", "ABRIGO", "ACACIA", "ACEROLA", "ACUCAR", "AGUA", "AGULHA", "ALBATROZ", "ALEGRIA", "ALFACE", "ALGODAO", "ALMA", "ALMOFADA", "ALVORADA", "AMANHECER", "AMARELO", "AMIZADE", "AMOR", "ANANAS", "ANCORAS", "ANDORINHA", "ANEL", "ANIMAL", "ANJO", "ANOITE", "ARANHA", "ARCO", "AREIA", "ARVORE", "ASTRO", "AURORA", "AVIAO", "AVENTURA", "AZEITONA", "AZUL", "BALEIA", "BANANA", "BARCO", "BARRACA", "BATATA", "BEIJAFLOR", "BICICLETA", "BISCOITO", "BORBOLETA", "BOSQUE", "BRISA", "CABANA", "CABELO", "CACHORRO", "CAFE", "CAIXA", "CAMINHO", "CAMISA", "CAMPO", "CANELA", "CANETA", "CANOA", "CAPIVARA", "CARACOL", "CARINHO", "CARRO", "CAVALO", "CENOURA", "CEREJA", "CHUVA", "CIDADE", "CIENTISTA", "CIENCIA", "CINEMA", "CLAREZA", "COBRA", "COELHO", "COLINA", "COMETA", "COMIDA", "CONFIANCA", "CORAGEM", "CORAL", "CORUJA", "COZINHA", "CRIATIVO", "CRIANCA", "CRISTAL", "CULTURA", "CURIOSIDADE", "DANCA", "DESAFIO", "DESERTO", "DESENHO", "DIAMANTE", "DINOSSAURO", "DISCIPLINA", "DOCE", "ELEFANTE", "ENERGIA", "ENIGMA", "ESCOLA", "ESPACO", "ESPERANCA", "ESPIRITO", "ESTRELA", "ESTRADA", "ESTRATEGIA", "EQUILIBRIO", "FALCAO", "FAMILIA", "FANTASMA", "FAROL", "FAZENDA", "FELICIDADE", "FLORESTA", "FLOR", "FOGUEIRA", "FOLHA", "FONTE", "FORMIGA", "FORTALEZA", "FOGUETE", "FOCO", "GALAXIA", "GALINHA", "GATO", "GIRAFA", "GIRASSOL", "GELO", "GOTA", "GRILO", "GRUTA", "GUARDIAO", "HARMONIA", "HORIZONTE", "HORTA", "HUMOR", "IDEIA", "ILHA", "IMAGINACAO", "INFINITO", "INSETO", "INVENTAR", "INVERNO", "JANELA", "JARDIM", "JASMIM", "JORNADA", "JORNAL", "JUPITER", "LAGARTO", "LAGO", "LAGOA", "LARANJA", "LEAO", "LEITURA", "LIBERDADE", "LIMAO", "LIVRO", "LUA", "LUZ", "MACACO", "MADEIRA", "MAGIA", "MAGNETISMO", "MAMAE", "MANGA", "MAR", "MARTE", "MARTINHO", "MELANCIA", "MEMORIA", "MENTE", "MERCURIO", "MISTERIO", "MONTANHA", "MORANGO", "MOSAICO", "MUNDO", "NARIZ", "NATUREZA", "NEBLINA", "NEVE", "NINHO", "NOITE", "NUVEM", "OCEANO", "OLIVEIRA", "ORIGEM", "OURO", "OVELHA", "PACIENCIA", "PALACIO", "PALAVRA", "PALMEIRA", "PAPAGAIO", "PAPEL", "PASSARO", "PEDRA", "PEIXE", "PENSAMENTO", "PERCEPCAO", "PEROLA", "PESQUISA", "PIANO", "PIPOCA", "PIRATA", "PLANETA", "PLANTA", "PONTE", "PRAIA", "PRIMAVERA", "PRINCIPE", "PROJETO", "RAIO", "RAIZ", "RAPOSA", "RACIOCINIO", "RELAMPAGO", "RELOGIO", "RESPEITO", "RIO", "ROBO", "ROCHA", "SABEDORIA", "SAPATO", "SAPO", "SAUDE", "SECRETO", "SEGREDO", "SELVA", "SERPENTE", "SILENCIO", "SOL", "SONHO", "SORRISO", "SUCESSO", "SUPERACAO", "TARTARUGA", "TEATRO", "TEMPO", "TESOURO", "TIGRE", "TINTA", "TOMATE", "TREM", "TROVAO", "UNIVERSO", "UVA", "VALENTE", "VALE", "VENTO", "VERDE", "VERDADE", "VIAGEM", "VIDA", "VIOLETA", "VITAMINA", "XADREZ", "XICARA", "ZEBRA", "ZELADOR"]);
+const WORD_STORAGE_KEY='survivalMindWordQueue_v1';
+let wordQueue=[];
+function shuffleWords(items){
+ const a=items.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(WORD_STORAGE_KEY)||'null');
+ if(Array.isArray(saved)&&saved.every(w=>WORD_BANK.includes(w))&&new Set(saved).size===saved.length)wordQueue=saved;
+}catch(e){}
+function chooseWordSet(level){
+ if(!wordQueue.length)wordQueue=shuffleWords(WORD_BANK);
+ return wordQueue.slice(0,7);
+}
+function commitWordSet(words){
+ wordQueue.splice(0,words.length);
+ try{localStorage.setItem(WORD_STORAGE_KEY,JSON.stringify(wordQueue))}catch(e){}
+}
+function startWord(level){
+ currentWordLevel=level;
+ const words=chooseWordSet(level).slice().sort((a,b)=>b.length-a.length);
+ const size=12;
+ // Distribuição equilibrada por orientação; a diagonal inclui as duas inclinações.
+ const horizontal=[[0,1]],vertical=[[1,0]],diagonal=[[1,1],[1,-1]];
+ const axes=[horizontal,vertical,diagonal];
+ const shuffle=items=>shuffleWords(items);
+ let grid=[],entries=[],success=false;
+ // Sete palavras: 2/2/3, alternando aleatoriamente a orientação com uma a mais.
+ // No difícil, distribui também os sentidos normal e inverso (3/4).
+ for(let boardTry=0;boardTry<160&&!success;boardTry++){
+  grid=Array.from({length:size},()=>Array(size).fill(''));
+  entries=[];
+  const extra=Math.floor(Math.random()*3);
+  const schedule=[];
+  for(let axis=0;axis<3;axis++){
+   const count=level==='facil'?(axis===0?4:axis===1?3:0):2+(axis===extra?1:0);
+   for(let j=0;j<count;j++)schedule.push(axis);
+  }
+  const directions=shuffle(schedule);
+  const reverseCount=3+Math.floor(Math.random()*2);
+  const reverseFlags=shuffle(Array.from({length:7},(_,i)=>i<reverseCount));
+  function place(word,index){
+   const axis=directions[index];
+   const reverse=level==='dificil'&&reverseFlags[index];
+   const dirs=axes[axis].map(([dr,dc])=>reverse?[-dr,-dc]:[dr,dc]);
+   const options=[];
+   for(let r=0;r<size;r++)for(let c=0;c<size;c++)for(const [dr,dc] of dirs){
+    const er=r+dr*(word.length-1),ec=c+dc*(word.length-1);
+    if(er<0||er>=size||ec<0||ec>=size)continue;
+    let overlaps=0,valid=true;
+    for(let k=0;k<word.length;k++){
+     const ch=grid[r+dr*k][c+dc*k];
+     if(ch&&ch!==word[k]){valid=false;break}
+     if(ch===word[k])overlaps++;
+    }
+    if(level==='facil'&&overlaps>0)valid=false;
+    if(level==='medio'&&overlaps>3)valid=false;
+    if(valid)options.push({r,c,dr,dc,overlaps});
+   }
+   if(!options.length)return false;
+   // Incentiva cruzamentos sem favorecer nenhuma orientação.
+   let pool=options;
+   if(level!=='facil'){
+    const crossed=options.filter(x=>x.overlaps>0);
+    if(crossed.length&&Math.random()<0.75)pool=crossed;
+   }
+   const chosen=pool[Math.floor(Math.random()*pool.length)];
+   for(let k=0;k<word.length;k++)grid[chosen.r+chosen.dr*k][chosen.c+chosen.dc*k]=word[k];
+   entries.push({word,r:chosen.r,c:chosen.c,dr:chosen.dr,dc:chosen.dc});
+   return true;
+  }
+  success=words.every(place);
+ }
+ if(!success){
+  document.getElementById('wordMessage').textContent='Não foi possível montar este desafio. Toque em Novo Desafio.';
+  return;
+ }
+ // Apenas letras A-Z são usadas no preenchimento, evitando símbolos e caracteres especiais.
+ for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(!grid[r][c])grid[r][c]='ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.floor(Math.random()*26)];
+ commitWordSet(words);
+ wordPuzzle=grid;wordEntries=entries;wordFound=[];wordFirst=null;
+ document.getElementById('wordLevelLabel').textContent='Nível '+({facil:'Fácil',medio:'Médio',dificil:'Difícil'}[level])+' · '+entries.length+' palavras';
+ document.getElementById('wordMessage').textContent='Toque na primeira e na última letra da palavra.';
+ renderWord();showScreen('wordGame');
+}
+function renderWord(){
+ const g=document.getElementById('wordGrid');g.innerHTML='';
+ wordPuzzle.forEach((row,r)=>row.forEach((ch,c)=>{const b=document.createElement('button');b.className='wordcell';b.textContent=ch;if(wordFound.some(x=>x.cells.some(p=>p[0]===r&&p[1]===c)))b.classList.add('found');if(wordFirst&&wordFirst[0]===r&&wordFirst[1]===c)b.classList.add('selected');b.onclick=()=>selectWordCell(r,c);g.appendChild(b)}));
+ const list=document.getElementById('wordList');list.innerHTML='';wordEntries.forEach(e=>{const t=document.createElement('span');t.className='wordtag'+(wordFound.some(x=>x.word===e.word)?' found':'');t.textContent=e.word;list.appendChild(t)});
+}
+function selectWordCell(r,c){
+ if(!wordFirst){wordFirst=[r,c];renderWord();document.getElementById('wordMessage').textContent='Agora selecione a última letra.';return}
+ const [sr,sc]=wordFirst,dr=Math.sign(r-sr),dc=Math.sign(c-sc),len=Math.max(Math.abs(r-sr),Math.abs(c-sc))+1;
+ if(!(sr===r||sc===c||Math.abs(r-sr)===Math.abs(c-sc))){wordFirst=[r,c];renderWord();return}
+ const candidate=Array.from({length:len},(_,k)=>wordPuzzle[sr+dr*k][sc+dc*k]).join(''),reverse=candidate.split('').reverse().join('');
+ const entry=wordEntries.find(e=>!wordFound.some(x=>x.word===e.word)&&(e.word===candidate||(currentWordLevel==='dificil'&&e.word===reverse)));
+ if(entry){const cells=Array.from({length:len},(_,k)=>[sr+dr*k,sc+dc*k]);wordFound.push({word:entry.word,cells});tone(720);document.getElementById('wordMessage').textContent=wordFound.length===wordEntries.length?'Parabéns! Você encontrou todas as palavras!':'Boa! '+wordFound.length+' de '+wordEntries.length+' palavras encontradas.'}
+ else document.getElementById('wordMessage').textContent='Essa sequência não corresponde a uma palavra. Tente novamente.';
+ wordFirst=null;renderWord();
+ if(wordFound.length===wordEntries.length)showFinish('Você encontrou todas as palavras!',()=>startWord(currentWordLevel),()=>showScreen('wordMode'),({facil:5,medio:10,dificil:15}[currentWordLevel]||0));
+}
+renderXP();
+</script></body></html>
